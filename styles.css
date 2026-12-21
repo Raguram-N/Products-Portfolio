@@ -2223,9 +2223,19 @@ section, #featured-product {
   .hero-visual { width:min(100%,320px); }
   .hero-flow { width:min(100%,540px); }
 }
+.nav-links .email-short { display:none; }
 @media(max-width:620px) {
-  .nav-links { justify-content:flex-start; gap:12px 16px; }
+  .nav-links {
+    justify-content:space-between;
+    gap:6px;
+    font-size:clamp(11px,3vw,12px);
+    flex-wrap:wrap;
+  }
+  .nav-links a, .nav-links .nav-email, .nav-links .nav-phone { font-size:inherit; }
+  .nav-links .nav-email, .nav-links .nav-phone { gap:3px; }
+  .nav-links .contact-icon { font-size:12px; }
+  .nav-links .email-full { display:none; }
+  .nav-links .email-short { display:inline; }
   .hero-visual { width:min(100%,290px); }
   .hero-visual .hero-cta { flex-wrap:wrap; }
-  .nav-links .nav-email, .nav-links .nav-phone { font-size:11px; }
 }
