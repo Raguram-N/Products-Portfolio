@@ -1,0 +1,184 @@
+// Wall of Innovations — page interactions.
+// Usually you only need to edit index.html and styles.css.
+(() => {
+  'use strict';
+
+  const cards = [...document.querySelectorAll('.project')];
+  const filters = [...document.querySelectorAll('.filter')];
+  const search = document.getElementById('project-search');
+  const count = document.getElementById('result-count');
+  const empty = document.getElementById('empty-state');
+  const dialog = document.getElementById('project-dialog');
+  const details = document.getElementById('dialog-body');
+  const feature = document.querySelector('.feature');
+
+  const readText = (parent, selector) =>
+    parent.querySelector(selector)?.textContent.trim().replace(/\s+/g, ' ') || '';
+
+  let filter = 'All';
+  let previousFocus = null;
+
+  // Read project titles and descriptions from HTML so edits automatically
+  // appear in search. Update the totals when the project collection changes.
+  const summary = document.querySelectorAll('.stats .stat strong');
+  if (summary.length >= 2) {
+    summary[0].textContent = String(cards.length);
+    summary[1].textContent = String(cards.filter(card => card.dataset.type === 'Prototype').length);
+  }
+
+  function update() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+
+    cards.forEach(card => {
+      const text = [
+        readText(card, 'h3'),
+        readText(card, '.card-body p'),
+        card.dataset.category,
+        card.dataset.type
+      ].join(' ').toLowerCase();
+      const visible =
+        (filter === 'All' || card.dataset.type === filter) &&
+        terms.every(term => text.includes(term));
+
+      card.hidden = !visible;
+      if (visible) shown++;
+    });
+
+    count.textContent = shown + ' of ' + cards.length + ' projects';
+    empty.hidden = shown !== 0;
+  }
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      filters.forEach(item =>
+        item.setAttribute('aria-pressed', String(item === button))
+      );
+      update();
+    });
+  });
+
+  search.addEventListener('input', update);
+  document.getElementById('clear-search').addEventListener('click', () => {
+    search.value = '';
+    filter = 'All';
+    filters.forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.filter === 'All'))
+    );
+    update();
+    search.focus();
+  });
+
+  // Create safe text and links for the project details popup.
+  function elem(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function link(text, url, primary) {
+    const anchor = elem('a', 'button' + (primary ? ' primary' : ''), text + ' ↗');
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+
+  // The Green Ink popup reads the same description and growth numbers from
+  // the featured card. Edit those numbers once in index.html.
+  function featuredDescription() {
+    const intro = readText(feature, '.feature-intro');
+    const growth = readText(feature, '.growth-summary');
+    const metrics = [...feature.querySelectorAll('.proof-item')].map(item => {
+      return readText(item, 'strong') + ' ' + readText(item, 'span').toLowerCase();
+    });
+    const metricText = metrics.length > 1
+      ? metrics.slice(0, -1).join(', ') + ' and ' + metrics[metrics.length - 1]
+      : metrics.join('');
+    return [intro, growth.replace(/:$/, '') + (metricText ? ' ' + metricText + '.' : '')]
+      .filter(Boolean).join(' ');
+  }
+
+  function openDialog(button) {
+    previousFocus = button;
+    details.replaceChildren();
+    let title, description, kind, category, readme, prototype, img;
+
+    if (button.id === 'greenink-details') {
+      title = readText(feature, 'h2');
+      description = featuredDescription();
+      kind = 'Live product';
+      category = 'EdTech';
+      prototype = feature.querySelector('.feature-actions a').href;
+      img = feature.querySelector('.feature-device img');
+    } else {
+      const card = button.closest('.project');
+      title = readText(card, 'h3');
+      description = readText(card, '.card-body p');
+      kind = card.dataset.type;
+      category = card.dataset.category;
+      readme = card.querySelector('.case-link').href;
+      prototype = card.querySelector('.prototype-link')?.href;
+      img = card.querySelector('img');
+    }
+
+    const tags = elem('div', 'tags');
+    tags.append(elem('span', 'status', kind), elem('span', 'category', category));
+    details.append(tags, elem('h2', '', title), elem('p', '', description));
+    details.querySelector('h2').id = 'dialog-title';
+
+    if (img && !img.closest('.project-media')?.classList.contains('img-error')) {
+      const picture = elem('img', '');
+      picture.src = img.currentSrc || img.src;
+      picture.alt = img.alt;
+      picture.addEventListener('error', () => picture.remove());
+      if (img.dataset.solutionCrop === 'after') {
+        const crop = elem('div', 'solution-preview');
+        crop.append(picture);
+        details.append(crop);
+      } else {
+        details.append(picture);
+      }
+    }
+
+    if (kind !== 'Live product') {
+      const type = kind === 'Prototype' ? 'prototype'
+        : kind === 'Learning' ? 'learning project' : 'case study';
+      details.append(elem('p', '', 'Independent portfolio ' + type +
+        '. See the original repository for the full context, design rationale and supporting material.'));
+    }
+
+    const actions = elem('div', 'actions');
+    if (prototype) {
+      actions.append(link(kind === 'Live product' ? 'Open Green Ink' : 'Open prototype',
+        prototype, true));
+    }
+    if (readme) actions.append(link('Read original case study', readme, !prototype));
+    details.append(actions);
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.open = true;
+
+    document.getElementById('close-dialog').focus();
+  }
+
+  document.querySelectorAll('[data-details]').forEach(button =>
+    button.addEventListener('click', () => openDialog(button))
+  );
+  document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => previousFocus?.focus());
+
+  // If an asset is removed or its filename is incorrect, show clean fallback text.
+  document.querySelectorAll('.project-media img').forEach(img => {
+    const fail = () => img.closest('.project-media').classList.add('img-error');
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+
+  update();
+})();
