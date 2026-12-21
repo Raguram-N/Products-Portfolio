@@ -157,10 +157,10 @@ header {
 }
 
 .nav-github {
-  border:1px solid var(--line);
-  padding:9px 15px;
-  border-radius:99px;
-  background:var(--card)
+  border:0;
+  padding:0;
+  border-radius:0;
+  background:transparent
 }
 
 .hero {
@@ -1043,11 +1043,7 @@ dialog::backdrop {
     display:none
   }
 
-  .nav-github {
-    padding:7px 12px
-  }
-
-  .hero {
+.hero {
     padding-block:34px 29px;
     gap:24px
   }
@@ -1719,11 +1715,7 @@ dialog::backdrop {
     font-size:12px
   }
 
-  .nav-github {
-    padding:6px 10px
-  }
-
-  section {
+section {
     scroll-margin-top:135px
   }
 
@@ -2160,5 +2152,64 @@ dialog::backdrop {
 }
 */
 
-/* Match GitHub to other navigation links. */
-.nav-links .nav-github { border:0; border-radius:0; padding:0; background:transparent; }
+
+
+/* Polished hero: compact innovation flow and portrait-led actions. */
+.hero-flow {
+  width:min(100%,490px);
+  height:auto;
+  margin:12px 0 0;
+}
+.hero-visual {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-self:end;
+  gap:18px;
+  width:100%;
+  min-width:0;
+}
+.hero-visual .profile-portrait {
+  width:min(100%,350px);
+  justify-self:auto;
+  margin:0 auto;
+}
+.hero-visual .hero-cta {
+  justify-content:center;
+  gap:10px;
+  width:100%;
+}
+.nav-links .nav-github {
+  border:none;
+  border-radius:0;
+  box-shadow:none;
+  background:none;
+  padding:0;
+}
+.nav-links .nav-email, .nav-links .nav-phone {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.contact-icon {
+  font-size:14px;
+  line-height:1;
+}
+@media(max-width:1100px) {
+  .nav { flex-wrap:wrap; padding-block:12px; }
+  .nav-links { justify-content:flex-end; }
+}
+@media(max-width:900px) {
+  .nav-links .nav-phone { display:inline-flex; }
+}
+@media(max-width:820px) {
+  .hero-visual { justify-self:center; }
+  .hero-visual .profile-portrait { width:min(100%,320px); }
+  .hero-flow { width:min(100%,460px); }
+}
+@media(max-width:620px) {
+  .nav-links { justify-content:flex-start; gap:12px 16px; }
+  .hero-visual .profile-portrait { width:min(100%,290px); }
+  .hero-visual .hero-cta { flex-wrap:wrap; }
+  .nav-links .nav-email, .nav-links .nav-phone { font-size:11px; }
+}
