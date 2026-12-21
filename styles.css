@@ -423,7 +423,7 @@ header {
   font-size:13px
 }
 
-section {
+section, #featured-product {
   scroll-margin-top:100px
 }
 
@@ -1719,7 +1719,7 @@ dialog::backdrop {
     font-size:12px
   }
 
-section {
+section, #featured-product {
     scroll-margin-top:135px
   }
 
