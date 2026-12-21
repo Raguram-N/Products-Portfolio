@@ -2527,7 +2527,7 @@ section, #featured-product {
 #work .collection-search-row {
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-end;
   gap:12px;
   width:100%;
   min-width:0;
