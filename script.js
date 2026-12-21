@@ -40,7 +40,9 @@
         hasPrototype ? 'interactive prototypes prototype' : ''
       ].join(' ').toLowerCase();
       const visible =
-        (filter === 'All' || (filter === 'Prototype' ? hasPrototype : card.dataset.type === filter)) &&
+        (filter === 'All' || (filter === 'Case studies & prototypes'
+          ? card.dataset.type === 'Case study' || hasPrototype
+          : filter === 'Prototype' ? hasPrototype : card.dataset.type === filter)) &&
         terms.every(term => text.includes(term));
 
       card.hidden = !visible;
