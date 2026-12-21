@@ -26,6 +26,45 @@
     summary[1].textContent = String(cards.filter(card => card.querySelector('.prototype-link.open')).length);
   }
 
+  // Animate the Green Ink growth figures once, when they enter the viewport.
+  // The final values are read from the static HTML; no live data is fetched.
+  const proof = feature?.querySelector('.product-proof');
+  const growthMetrics = [...(proof?.querySelectorAll('.proof-item strong') || [])]
+    .map(element => {
+      const number = element.firstChild;
+      const finalText = number?.nodeType === Node.TEXT_NODE ? number.nodeValue.trim() : '';
+      const target = Number(finalText.replace(/,/g, ''));
+      if (!/^\d[\d,]*$/.test(finalText) || !Number.isSafeInteger(target)) return null;
+      // Preserve the final value for the optional details dialog.
+      element.dataset.metricFinal = element.textContent.trim();
+      return { number, finalText, target };
+    }).filter(Boolean);
+
+  if (proof && growthMetrics.length && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const formatter = new Intl.NumberFormat('en-US');
+    const duration = 1450;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      growthMetrics.forEach(metric => { metric.number.nodeValue = '0'; });
+      let start;
+      function frame(now) {
+        start ??= now;
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        growthMetrics.forEach(metric => {
+          metric.number.nodeValue = progress === 1
+            ? metric.finalText
+            : formatter.format(Math.min(metric.target, Math.floor(metric.target * eased)));
+        });
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }, { threshold: 0.2 });
+    observer.observe(proof);
+  }
+
   function update() {
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -96,7 +135,7 @@
     const intro = readText(feature, '.feature-intro');
     const growth = readText(feature, '.growth-summary');
     const metrics = [...feature.querySelectorAll('.proof-item')].map(item => {
-      return readText(item, 'strong') + ' ' + readText(item, 'span').toLowerCase();
+      return (item.querySelector('strong')?.dataset.metricFinal || readText(item, 'strong')) + ' ' + readText(item, 'span').toLowerCase();
     });
     const metricText = metrics.length > 1
       ? metrics.slice(0, -1).join(', ') + ' and ' + metrics[metrics.length - 1]
