@@ -23,7 +23,7 @@
   const summary = document.querySelectorAll('.stats .stat strong');
   if (summary.length >= 2) {
     summary[0].textContent = String(cards.length);
-    summary[1].textContent = String(cards.filter(card => card.dataset.type === 'Prototype').length);
+    summary[1].textContent = String(cards.filter(card => card.querySelector('.prototype-link.open')).length);
   }
 
   function update() {
@@ -35,7 +35,8 @@
         readText(card, 'h3'),
         readText(card, '.card-body p'),
         card.dataset.category,
-        card.dataset.type
+        card.dataset.type,
+        card.querySelector('.prototype-link.open') ? 'prototype' : ''
       ].join(' ').toLowerCase();
       const visible =
         (filter === 'All' || card.dataset.type === filter) &&
@@ -144,10 +145,11 @@
     }
 
     if (kind !== 'Live product') {
-      const type = kind === 'Prototype' ? 'prototype'
-        : kind === 'Learning' ? 'learning project' : 'case study';
-      details.append(elem('p', '', 'Independent portfolio ' + type +
-        '. See the original repository for the full context, design rationale and supporting material.'));
+      const intro = kind === 'Knowledge sharing' || kind === 'Learning'
+        ? 'Knowledge-sharing resource.' : kind === 'Others'
+        ? 'Independent portfolio project.' : 'Independent portfolio case study.';
+      details.append(elem('p', '', intro +
+        ' See the original repository for the full context and supporting material.'));
     }
 
     const actions = elem('div', 'actions');
@@ -155,7 +157,7 @@
       actions.append(link(kind === 'Live product' ? 'Open Green Ink' : 'Open prototype',
         prototype, true));
     }
-    if (readme) actions.append(link('Read original case study', readme, !prototype));
+    if (readme) actions.append(link(kind === 'Case study' || kind === 'Prototype' ? 'Read original case study' : 'Read on GitHub', readme, !prototype));
     details.append(actions);
 
     if (typeof dialog.showModal === 'function') dialog.showModal();
