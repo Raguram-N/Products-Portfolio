@@ -2328,3 +2328,36 @@ section, #featured-product {
   #work { padding-top:4px; }
   #work .collection-meta { gap:10px; }
 }
+
+/* High-resolution screenshot with a narrow, modern bezel. The slight zoom
+   trims only the screenshot's outer gutters, not its interface content. */
+.hero>.feature .device-frame {
+  padding:3px;
+  border-radius:clamp(13px,1.65vw,22px);
+}
+.hero>.feature .device-frame:before {
+  top:1px;
+  height:2px;
+}
+.hero>.feature .device-screen {
+  border-radius:clamp(10px,1.4vw,18px);
+}
+.hero>.feature .device-screen img {
+  width:110%;
+  max-width:none;
+  margin-inline:-5%;
+  height:auto;
+}
+.hero>.feature .feature-device figcaption a {
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-color:#c5dacf85;
+}
+.hero>.feature .feature-device figcaption a:hover {
+  color:#fffdf5;
+  text-decoration-color:currentColor;
+}
+@media(min-width:821px) {
+  .hero>.feature .feature-device { width:min(100%,205px); }
+}

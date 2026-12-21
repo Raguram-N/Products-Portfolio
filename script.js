@@ -31,15 +31,16 @@
     let shown = 0;
 
     cards.forEach(card => {
+      const hasPrototype = Boolean(card.querySelector('.prototype-link.open'));
       const text = [
         readText(card, 'h3'),
         readText(card, '.card-body p'),
         card.dataset.category,
         card.dataset.type,
-        card.querySelector('.prototype-link.open') ? 'prototype' : ''
+        hasPrototype ? 'interactive prototypes prototype' : ''
       ].join(' ').toLowerCase();
       const visible =
-        (filter === 'All' || card.dataset.type === filter) &&
+        (filter === 'All' || (filter === 'Prototype' ? hasPrototype : card.dataset.type === filter)) &&
         terms.every(term => text.includes(term));
 
       card.hidden = !visible;
