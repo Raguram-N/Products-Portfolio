@@ -2239,3 +2239,13 @@ section, #featured-product {
   .hero-visual { width:min(100%,290px); }
   .hero-visual .hero-cta { flex-wrap:wrap; }
 }
+
+/* Slight separation between desktop growth figures and the plus glyph. */
+.hero>.feature .proof-item strong .metric-plus {
+  font-weight:inherit;
+}
+@media(min-width:821px) {
+  .hero>.feature .proof-item strong .metric-plus {
+    margin-inline-start:.12em;
+  }
+}
