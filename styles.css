@@ -2567,7 +2567,7 @@ section, #featured-product {
 .hero-visual .hero-cta .about-jump span {
   font-size:16px;
 }
-/* Compact banner under the About heading, visually blended into the page. */
+/* Compact banner below the product approach, visually blended into the page. */
 #about {
   row-gap:24px;
 }
@@ -2592,7 +2592,7 @@ section, #featured-product {
   #about { row-gap:18px; }
 }
 
-/* Recruiter-friendly availability immediately beneath the illustration. */
+/* Recruiter-friendly availability beneath the personal introduction. */
 #about .about-availability {
   display:flex;
   flex-wrap:wrap;
@@ -2618,4 +2618,27 @@ section, #featured-product {
   height:5px;
   border-radius:50%;
   background:currentColor;
+}
+
+/* Keep the two About columns top-aligned, with the illustration below the skills. */
+#about {
+  align-items:start;
+}
+#about .about-method {
+  min-width:0;
+}
+#about .about-method .approach {
+  align-content:start;
+}
+#about .about-method .about-banner {
+  max-width:460px;
+  margin:12px auto 0;
+}
+#about .about-availability {
+  margin-top:18px;
+}
+@media(min-width:521px) {
+  #about .about-method {
+    padding-top:20px;
+  }
 }
