@@ -2385,6 +2385,11 @@ section, #featured-product {
 .hero>.feature .feature-header-brand .feature-icon {
   width:44px;
   height:44px;
+  /* Clip the white perimeter baked into the logo artwork. */
+  border:0;
+  outline:0;
+  clip-path:inset(3% round 24%);
+  box-shadow:none;
 }
 .hero>.feature .feature-header-brand h2 {
   font-size:clamp(30px,3.15vw,40px);
