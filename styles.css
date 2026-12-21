@@ -2522,3 +2522,27 @@ section, #featured-product {
     width:100%;
   }
 }
+
+/* Keep the live result count beside search, directly beneath the filters. */
+#work .collection-search-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-width:0;
+}
+#work .collection-search-row .result-line {
+  margin:0;
+  flex-shrink:0;
+  white-space:nowrap;
+}
+#work .section-head .collection-search-row .search {
+  flex:1 1 auto;
+  min-width:0;
+  width:auto;
+}
+@media(max-width:520px) {
+  #work .collection-search-row { gap:8px; }
+  #work .collection-search-row .result-line { font-size:11px; }
+}
