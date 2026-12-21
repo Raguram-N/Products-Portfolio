@@ -2488,3 +2488,37 @@ section, #featured-product {
     font-size:10.5px;
   }
 }
+
+/* Place collection filters above the search box, beside the title and totals. */
+#work .section-head .controls {
+  min-width:0;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+}
+@media(min-width:1051px) {
+  #work .section-head .controls {
+    flex:0 1 auto;
+    max-width:58%;
+    align-self:flex-end;
+    align-items:flex-end;
+  }
+  #work .section-head .filters { justify-content:flex-end; }
+  #work .section-head .search { width:min(100%,290px); }
+}
+@media(max-width:1050px) {
+  #work .section-head {
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+  }
+  #work .section-head .controls {
+    align-items:stretch;
+    width:100%;
+  }
+  #work .section-head .search {
+    min-width:0;
+    max-width:none;
+    width:100%;
+  }
+}
