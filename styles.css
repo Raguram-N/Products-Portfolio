@@ -2249,3 +2249,57 @@ section, #featured-product {
     margin-inline-start:.12em;
   }
 }
+
+/* Compact portfolio totals integrated into the collection heading. */
+#work {
+  padding-top:12px;
+}
+#work .collection-summary {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 0;
+  border:0;
+  margin:17px 0 0;
+}
+#work .collection-summary .stat {
+  flex-direction:row;
+  align-items:baseline;
+  gap:6px;
+  padding:0 14px;
+  border-right:1px solid var(--line);
+}
+#work .collection-summary .stat:first-child { padding-left:0; }
+#work .collection-summary .stat:last-child { padding-right:0; border-right:0; }
+#work .collection-summary .stat strong {
+  font-size:clamp(23px,2.2vw,29px);
+  line-height:1;
+  letter-spacing:-.03em;
+}
+#work .collection-summary .stat span {
+  font-size:11.5px;
+  font-weight:550;
+  line-height:1.35;
+}
+@media(max-width:820px) {
+  #work .collection-summary {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    max-width:420px;
+    gap:0;
+  }
+  #work .collection-summary .stat {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+    padding-inline:10px;
+  }
+  #work .collection-summary .stat:first-child { padding-left:0; }
+  #work .collection-summary .stat:last-child { padding-right:0; }
+  #work .collection-summary .stat strong { font-size:24px; }
+  #work .collection-summary .stat span { font-size:10.5px; }
+}
+@media(max-width:520px) {
+  #work { padding-top:4px; }
+  #work .collection-summary { margin-top:14px; }
+}
