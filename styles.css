@@ -2363,10 +2363,16 @@ section, #featured-product {
   margin-bottom:18px;
   align-items:center;
 }
+.hero>.feature .feature-head .feature-kicker {
+  flex-shrink:0;
+  margin-inline-start:auto;
+  text-align:right;
+  white-space:nowrap;
+}
 .hero>.feature .feature-header-brand {
   display:flex;
   align-items:center;
-  justify-content:flex-end;
+  justify-content:flex-start;
   flex-wrap:wrap;
   gap:12px 16px;
   min-width:0;
@@ -2421,6 +2427,10 @@ section, #featured-product {
     flex-direction:column;
     gap:11px;
     margin-bottom:16px;
+  }
+  .hero>.feature .feature-head .feature-kicker {
+    order:-1;
+    align-self:flex-end;
   }
   .hero>.feature .feature-header-brand {
     width:100%;
