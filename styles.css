@@ -2567,14 +2567,15 @@ section, #featured-product {
 .hero-visual .hero-cta .about-jump span {
   font-size:16px;
 }
-/* Compact banner below the product approach, visually blended into the page. */
+/* Full-column About illustration, visually blended into the page. */
 #about {
   row-gap:24px;
 }
 #about .about-banner {
   width:100%;
-  max-width:530px;
-  margin:12px 0 0;
+  max-width:none;
+  min-width:0;
+  margin:0;
   overflow:hidden;
   background:var(--paper);
 }
@@ -2585,7 +2586,7 @@ section, #featured-product {
   height:auto;
   margin-inline-start:-25%;
   /* Lift the pale pink backdrop to white, then blend it into the cream paper. */
-  filter:brightness(1.24) saturate(.94);
+  filter:contrast(1.35) brightness(1.10) saturate(1.13);
   mix-blend-mode:multiply;
 }
 @media(max-width:520px) {
@@ -2620,25 +2621,10 @@ section, #featured-product {
   background:currentColor;
 }
 
-/* Keep the two About columns top-aligned, with the illustration below the skills. */
-#about {
-  align-items:start;
-}
-#about .about-method {
-  min-width:0;
-}
-#about .about-method .approach {
-  align-content:start;
-}
-#about .about-method .about-banner {
-  max-width:460px;
-  margin:12px auto 0;
-}
-#about .about-availability {
-  margin-top:18px;
-}
-@media(min-width:521px) {
-  #about .about-method {
-    padding-top:20px;
-  }
+/* Balance the illustration against the About text, rather than a second set of rows. */
+#about { align-items:center; }
+#about > div { min-width:0; }
+#about .about-availability { margin-top:18px; }
+@media(max-width:520px) {
+  #about { align-items:start; }
 }
