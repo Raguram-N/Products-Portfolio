@@ -2357,3 +2357,84 @@ section, #featured-product {
 @media(max-width:520px) {
   .hero>.feature .feature-device { width:min(100%,158px); }
 }
+
+/* Keep the flagship brand and its live status together in the header. */
+.hero>.feature .feature-head {
+  margin-bottom:18px;
+  align-items:center;
+}
+.hero>.feature .feature-header-brand {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  min-width:0;
+}
+.hero>.feature .feature-header-brand .feature-identity {
+  margin:0;
+  align-self:center;
+  gap:10px;
+}
+.hero>.feature .feature-header-brand .feature-icon {
+  width:44px;
+  height:44px;
+}
+.hero>.feature .feature-header-brand h2 {
+  font-size:clamp(30px,3.15vw,40px);
+  white-space:nowrap;
+}
+.hero>.feature .feature-header-brand .feature-subline {
+  margin-top:4px;
+  text-align:center;
+}
+.hero>.feature .live-label {
+  flex-shrink:0;
+}
+.hero>.feature .live-label::before {
+  flex-shrink:0;
+  animation:greenink-live-pulse 2.6s ease-in-out infinite;
+}
+@keyframes greenink-live-pulse {
+  0%, 100% { opacity:1; box-shadow:0 0 0 4px #a7e69c30; }
+  50% { opacity:.4; box-shadow:0 0 0 2px #a7e69c12; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero>.feature .live-label::before { animation:none; }
+}
+@media(min-width:821px) {
+  .hero>.feature .feature-intro {
+    grid-row:2;
+    align-self:end;
+    margin:0 0 22px;
+  }
+  .hero>.feature .product-stage { grid-row:2/4; }
+  .hero>.feature .feature-actions {
+    grid-row:3;
+    align-self:start;
+    margin:0;
+  }
+}
+@media(max-width:620px) {
+  .hero>.feature .feature-head {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:11px;
+    margin-bottom:16px;
+  }
+  .hero>.feature .feature-header-brand {
+    width:100%;
+    justify-content:flex-start;
+    gap:8px 12px;
+  }
+  .hero>.feature .feature-header-brand .feature-icon {
+    width:36px;
+    height:36px;
+  }
+  .hero>.feature .feature-header-brand h2 {
+    font-size:clamp(27px,7.2vw,34px);
+  }
+  .hero>.feature .feature-header-brand .feature-subline {
+    font-size:10.5px;
+  }
+}
