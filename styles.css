@@ -2409,10 +2409,13 @@ section, #featured-product {
   .hero>.feature .live-label::before { animation:none; }
 }
 @media(min-width:821px) {
+  .hero>.feature {
+    grid-template-rows:auto min-content 1fr;
+  }
   .hero>.feature .feature-intro {
     grid-row:2;
-    align-self:end;
-    margin:0 0 22px;
+    align-self:start;
+    margin:clamp(16px,2.6vw,36px) 0 22px;
   }
   .hero>.feature .product-stage { grid-row:2/4; }
   .hero>.feature .feature-actions {
